@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript"],
+  "plugins": ["typescript", "react"],
   "categories": {
     "correctness": "off"
   },
@@ -32,26 +32,9 @@
   },
   "overrides": [
     {
-      "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
+      "files": ["**/*.ts", "**/*.tsx"],
       "rules": {
-        "constructor-super": "off",
-        "getter-return": "off",
-        "no-class-assign": "off",
-        "no-const-assign": "off",
-        "no-dupe-class-members": "off",
-        "no-dupe-keys": "off",
-        "no-func-assign": "off",
-        "no-import-assign": "off",
-        "no-new-native-nonconstructor": "off",
-        "no-obj-calls": "off",
-        "no-redeclare": "off",
-        "no-setter-return": "off",
-        "no-this-before-super": "off",
-        "no-undef": "off",
-        "no-unreachable": "off",
-        "no-unsafe-negation": "off",
         "no-var": "error",
-        "no-with": "off",
         "prefer-const": "error",
         "prefer-rest-params": "error",
         "prefer-spread": "error"
@@ -63,7 +46,7 @@
         "@eslint-react/error-boundaries": "error",
         "@eslint-react/exhaustive-deps": "warn",
         "@eslint-react/no-access-state-in-setstate": "error",
-        "@eslint-react/no-array-index-key": "warn",
+        "react/no-array-index-key": "warn",
         "@eslint-react/no-children-count": "warn",
         "@eslint-react/no-children-for-each": "warn",
         "@eslint-react/no-children-map": "warn",
@@ -125,33 +108,13 @@
         "@eslint-react/naming-convention-context-name": "warn",
         "@eslint-react/naming-convention-id-name": "warn",
         "@eslint-react/naming-convention-ref-name": "warn",
-        "react-jsx/no-children-prop": "warn",
-        "react-jsx/no-children-prop-with-children": "error",
-        "react-jsx/no-comment-textnodes": "warn",
-        "react-jsx/no-key-after-spread": "error",
-        "react-jsx/no-leaked-dollar": "warn",
-        "react-jsx/no-leaked-semicolon": "warn",
-        "react-jsx/no-namespace": "error",
-        "no-undef": "off",
-        "testing-library/await-async-queries": "error",
-        "testing-library/no-await-sync-queries": "error",
-        "testing-library/no-debugging-utils": "warn",
-        "jest-dom/prefer-checked": "error",
-        "jest-dom/prefer-enabled-disabled": "error",
-        "jest-dom/prefer-required": "error",
-        "jest-dom/prefer-to-have-attribute": "error",
         "storybook/no-uninstalled-addons": [
           "error",
           {
             "packageJsonLocation": "./package.json"
           }
         ],
-        "no-unused-expressions": [
-          "off",
-          {
-            "allowShortCircuit": true
-          }
-        ],
+        "no-unused-expressions": "off",
         "no-unused-vars": [
           "error",
           {
@@ -160,16 +123,26 @@
           }
         ]
       },
-      "jsPlugins": [
-        "@eslint-react/eslint-plugin",
-        "eslint-plugin-react-jsx",
-        "eslint-plugin-testing-library",
-        "eslint-plugin-jest-dom",
-        "eslint-plugin-storybook"
-      ],
+      "jsPlugins": ["@eslint-react/eslint-plugin", "eslint-plugin-storybook"],
       "env": {
         "browser": true
       }
+    },
+    {
+      "files": [
+        "**/*.{test,spec}.{js,ts,tsx}",
+        "**/__tests__/**/*.{js,ts,tsx}"
+      ],
+      "rules": {
+        "testing-library/await-async-queries": "error",
+        "testing-library/no-await-sync-queries": "error",
+        "testing-library/no-debugging-utils": "warn",
+        "jest-dom/prefer-checked": "error",
+        "jest-dom/prefer-enabled-disabled": "error",
+        "jest-dom/prefer-required": "error",
+        "jest-dom/prefer-to-have-attribute": "error"
+      },
+      "jsPlugins": ["eslint-plugin-testing-library", "eslint-plugin-jest-dom"]
     }
   ]
 }

@@ -26,6 +26,10 @@ Komponentbibliotek for Grep. Brukes i Læreplanutvikleren og Grepadmin.
 - [Github Actions](https://docs.github.com/en/actions) for running build, test and release jobs
 - [Dependabot](https://dependabot.com/) for dependency management
 
+## Linting
+
+Run `npm run lint:oxlint` to check the project, or `npm run lint` to fix lint errors. The pre-commit hook also runs Oxlint with fixes on staged TypeScript files. Oxlint uses JavaScript plugins for rules without equivalent native checks.
+
 ## Publishing
 
 Pushing to `master` or any feature-branch (`feature/some-feature`) will automatically run the [release-workflow](https://github.com/Utdanningsdirektoratet/Grep-komponenter/blob/master/.github/workflows/release.yml). This will build the package, analyze the commits to determine next version number and publish the new version to [NPM](https://www.npmjs.com/package/grep-components) and [Github](https://github.com/Utdanningsdirektoratet/Grep-komponenter/releases). Current and previous runs can be seen [here](https://github.com/Utdanningsdirektoratet/Grep-komponenter/actions/workflows/release.yml).

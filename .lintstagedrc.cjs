@@ -1,4 +1,4 @@
 module.exports = {
-  '*.{ts,tsx}': 'eslint --fix',
+  '*.{ts,tsx}': 'oxlint --fix',
   '*.{md,json}': 'prettier --write',
 };
