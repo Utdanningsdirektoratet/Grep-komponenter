@@ -9,7 +9,10 @@ Komponentbibliotek for Grep. Brukes i Læreplanutvikleren og Grepadmin.
 
 # Installation
 
-    npm i grep-components
+    bun i grep-components
+
+For development, use the Bun version specified in `package.json` and run `bun ci` to install the locked dependencies.
+Dependabot supports Bun version updates but not Bun security updates; run `bun audit` to check for vulnerabilities.
 
 ## Features
 
@@ -28,7 +31,7 @@ Komponentbibliotek for Grep. Brukes i Læreplanutvikleren og Grepadmin.
 
 ## Linting
 
-Run `npm run lint:oxlint` to check the project, or `npm run lint` to fix lint errors. The pre-commit hook also runs Oxlint with fixes on staged TypeScript files. Oxlint uses JavaScript plugins for rules without equivalent native checks.
+Run `bun run lint:oxlint` to check the project, or `bun run lint` to fix lint errors. The pre-commit hook also runs Oxlint with fixes on staged TypeScript files. Oxlint uses JavaScript plugins for rules without equivalent native checks.
 
 ## Publishing
 
@@ -49,4 +52,4 @@ The release-workflow can also be manually triggered from [here](https://github.c
 ### Important
 
 - Feature-branches have to start with `feature/` to be included in the release-workflow. **Example:** `feature/some-feature`
-- Published versions from a valid feature-branch will get the branch-name, excluding the `feature/` part, as a dist-tag in NPM. **Example:** `feature/some-feature` on version 0.18.0 will become `0.18.0-some-feature.1` and can be installed by running `npm i grep-components@some-feature`
+- Published versions from a valid feature-branch will get the branch-name, excluding the `feature/` part, as a dist-tag in NPM. **Example:** `feature/some-feature` on version 0.18.0 will become `0.18.0-some-feature.1` and can be installed by running `bun i grep-components@some-feature`

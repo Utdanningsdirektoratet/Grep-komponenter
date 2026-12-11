@@ -38,13 +38,21 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
-          cache: npm
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Cache Bun dependencies
+        uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-${{ runner.arch }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-bun-
 
       - name: Install dependencies
-        run: npm ci --no-scripts
+        run: bun ci
 
       - name: Lint
-        run: npm run lint:oxlint
+        run: bun run lint:oxlint
 
       - name: Run tests
-        run: npm run test:ci ${{ github.event.inputs.args }}
+        run: bun run test:ci ${{ github.event.inputs.args }}
