@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react';
 import { act, renderHook } from '@testing-library/react';
 
-import { DateInput, useDate } from '../use-date';
+import { type DateInput, useDate } from '../use-date';
 
 describe('useDate', () => {
   it('initializes and synchronizes props without committing stale dates', () => {
