@@ -60,4 +60,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HUSKY: 0
-        run: npx semantic-release ${{ github.event.inputs.args }}
+          NPM_CONFIG_FORCE: 'true'
+        run: bunx semantic-release ${{ github.event.inputs.args }}
