@@ -5,7 +5,9 @@ import React, { useContext } from 'react';
 import { MemoryRouter } from 'react-router';
 
 import Context from '../context';
-import Provider, { GrepTableOfContentProviderProps } from '../context/provider';
+import Provider, {
+  type GrepTableOfContentProviderProps,
+} from '../context/provider';
 
 describe('Table of Contents provider lifecycle', () => {
   beforeEach(() => {
