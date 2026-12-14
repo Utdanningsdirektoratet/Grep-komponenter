@@ -1,4 +1,4 @@
-# Komponentbibliotek
+# Komponentbibliotek (test)
 
 [![npm package](https://img.shields.io/npm/v/grep-components/latest.svg)](https://www.npmjs.com/package/grep-components)
 [![Test](https://github.com/Utdanningsdirektoratet/Grep-komponenter/actions/workflows/test.yml/badge.svg?branch=master&event=push)](https://github.com/Utdanningsdirektoratet/Grep-komponenter/actions/workflows/test.yml)
