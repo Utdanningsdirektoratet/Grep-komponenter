@@ -168,8 +168,8 @@ export const CollapsableMenuItem: FunctionComponent<
         role="menuitem"
         sx={
           disabled && !items
-            ? { cursor: 'not-allowed', pointerEvents: 'inherit !important' }
-            : { pointerEvents: 'inherit !important' }
+            ? { cursor: 'not-allowed', pointerEvents: 'inherit' }
+            : { pointerEvents: 'inherit' }
         }
         className={classes.root}
         onFocusVisible={handleOpenTooltip}

@@ -68,10 +68,10 @@ const Footer: React.FC<FooterProps> = ({
           />
         </a>
         <Container
-          sx={{
-            maxWidth: '100% !important',
-            paddingLeft: '16px !important',
-            paddingRight: '16px !important',
+          style={{
+            maxWidth: '100%',
+            paddingLeft: 16,
+            paddingRight: 16,
           }}
         >
           <Box sx={{ color: Colors.white }} className={classes.serviceNameText}>
