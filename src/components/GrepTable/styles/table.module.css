@@ -27,6 +27,7 @@
 
 .displayedRows {
   grid-area: left;
+  margin: 0;
   padding-left: 60px;
 }
 
